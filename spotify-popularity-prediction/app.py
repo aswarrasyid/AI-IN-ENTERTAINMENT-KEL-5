@@ -1,13 +1,18 @@
 """
-Tampilan web sederhana (opsional)
+
 Menjalankan: streamlit run app.py
 """
+from pathlib import Path
+
 import joblib
 import pandas as pd
 import streamlit as st
 
-model = joblib.load("models/model.pkl")
-genre_list = sorted(pd.read_csv("data/processed/spotify_clean.csv")["track_genre"].unique())
+# Folder tempat app.py berada, supaya file selalu ditemukan
+FOLDER = Path(__file__).parent
+
+model = joblib.load(FOLDER / "models" / "model.pkl")
+genre_list = sorted(pd.read_csv(FOLDER / "data" / "processed" / "spotify_clean.csv")["track_genre"].unique())
 
 st.title("🎵 Prediksi Lagu Populer Spotify")
 st.write("Atur ciri-ciri lagu, lalu lihat apakah lagu itu berpeluang populer.")
